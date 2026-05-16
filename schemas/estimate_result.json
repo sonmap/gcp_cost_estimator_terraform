@@ -1,0 +1,32 @@
+[
+  {
+    "name": "request_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "provider",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "monthly_cost",
+    "type": "NUMERIC",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "yearly_cost",
+    "type": "NUMERIC",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "details_json",
+    "type": "JSON",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "created_at",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED"
+  }
+]

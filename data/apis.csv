@@ -1,0 +1,15 @@
+service,enabled,description
+run.googleapis.com,true,필수 API
+artifactregistry.googleapis.com,true,필수 API
+bigquery.googleapis.com,true,필수 API
+storage.googleapis.com,true,필수 API
+iam.googleapis.com,true,필수 API
+cloudbuild.googleapis.com,true,필수 API
+secretmanager.googleapis.com,true,필수 API
+cloudscheduler.googleapis.com,true,필수 API
+pubsub.googleapis.com,true,필수 API
+logging.googleapis.com,true,필수 API
+monitoring.googleapis.com,true,필수 API
+cloudbilling.googleapis.com,true,필수 API
+serviceusage.googleapis.com,true,필수 API
+aiplatform.googleapis.com,true,Vertex AI 사용 시 필요

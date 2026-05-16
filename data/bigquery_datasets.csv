@@ -1,0 +1,2 @@
+dataset_id,location,description,delete_contents_on_destroy
+cost_estimator,asia-northeast3,비용계산 자동화 시스템 데이터셋,false

@@ -1,0 +1,2 @@
+repository_id,location,format,description
+cost-estimator,asia-northeast3,DOCKER,Cloud Run 컨테이너 이미지 저장소

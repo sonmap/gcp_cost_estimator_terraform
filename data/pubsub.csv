@@ -1,0 +1,3 @@
+topic_name,subscription_name,ack_deadline_seconds,description
+estimate-request,estimate-request-sub,60,견적 요청 비동기 처리
+report-generation,report-generation-sub,60,보고서 생성 비동기 처리

@@ -1,0 +1,3 @@
+name,location,schedule,time_zone,target_service,http_method,path,enabled,description
+price-sync-daily,asia-northeast3,0 3 * * *,Asia/Seoul,cost-estimator-api,POST,/jobs/sync-prices,true,매일 03시 가격정보 갱신
+report-cleanup-weekly,asia-northeast3,0 4 * * 0,Asia/Seoul,cost-estimator-api,POST,/jobs/cleanup-reports,true,매주 일요일 04시 임시/오래된 파일 정리

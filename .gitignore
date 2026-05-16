@@ -1,0 +1,32 @@
+# Terraform runtime/state
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local Python environment/cache
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local backup files
+*.bak
+*.bak.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets/env files
+.env
+.env.*
+*.pem
+*.key

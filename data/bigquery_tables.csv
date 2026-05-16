@@ -1,0 +1,7 @@
+dataset_id,table_id,location,schema_file,description
+cost_estimator,request_raw,asia-northeast3,schemas/request_raw.json,사용자 원본 요청
+cost_estimator,request_normalized,asia-northeast3,schemas/request_normalized.json,정규화된 요청 JSON
+cost_estimator,terraform_plan_raw,asia-northeast3,schemas/terraform_plan_raw.json,Terraform plan JSON 원본
+cost_estimator,pricing_catalog,asia-northeast3,schemas/pricing_catalog.json,GCP/Azure 가격 카탈로그
+cost_estimator,estimate_result,asia-northeast3,schemas/estimate_result.json,월/년 비용 계산 결과
+cost_estimator,report_history,asia-northeast3,schemas/report_history.json,보고서 생성 이력

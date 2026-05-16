@@ -1,0 +1,13 @@
+member_account_id,role,scope,resource,description
+sa-cost-api,roles/bigquery.dataEditor,project,i-crossbar-476902-j9,API가 BigQuery 테이블에 결과 저장
+sa-cost-api,roles/bigquery.jobUser,project,i-crossbar-476902-j9,API가 BigQuery 쿼리 실행
+sa-cost-api,roles/storage.objectAdmin,project,i-crossbar-476902-j9,API가 GCS 파일 읽기/쓰기
+sa-cost-api,roles/secretmanager.secretAccessor,project,i-crossbar-476902-j9,API가 Secret 조회
+sa-cost-worker,roles/bigquery.dataEditor,project,i-crossbar-476902-j9,Worker가 가격/계산 결과 저장
+sa-cost-worker,roles/bigquery.jobUser,project,i-crossbar-476902-j9,Worker가 BigQuery 쿼리 실행
+sa-cost-worker,roles/storage.objectAdmin,project,i-crossbar-476902-j9,Worker가 리포트/plan 파일 저장
+sa-cost-worker,roles/secretmanager.secretAccessor,project,i-crossbar-476902-j9,Worker가 Secret 조회
+sa-cost-build,roles/run.admin,project,i-crossbar-476902-j9,Cloud Build가 Cloud Run 배포
+sa-cost-build,roles/artifactregistry.writer,project,i-crossbar-476902-j9,Cloud Build가 이미지 Push
+sa-cost-build,roles/iam.serviceAccountUser,project,i-crossbar-476902-j9,Cloud Build가 서비스 계정 사용
+sa-cost-scheduler,roles/run.invoker,project,i-crossbar-476902-j9,Scheduler가 API 호출

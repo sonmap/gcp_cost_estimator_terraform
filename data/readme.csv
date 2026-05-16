@@ -1,0 +1,7 @@
+항목,내용
+목적,GCP 비용계산 자동화 시스템 Terraform 입력 원장
+프로젝트,i-crossbar-476902-j9
+BigQuery/Storage location,ASIA
+Cloud Run/Scheduler/Artifact Registry region,asia-northeast3
+사용 순서,Excel 수정 → CSV 변환 → terraform plan → terraform apply
+주의,Cloud Run region에는 ASIA를 쓰지 말고 asia-northeast3 같은 리전을 사용해야 합니다.

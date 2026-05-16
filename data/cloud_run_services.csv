@@ -1,0 +1,4 @@
+name,location,image,service_account,cpu,memory,min_instance_count,max_instance_count,allow_unauthenticated,ingress,description
+cost-estimator-frontend,asia-northeast3,asia-northeast3-docker.pkg.dev/i-crossbar-476902-j9/cost-estimator/frontend@sha256:92f48c270d83b9532fd026c4195d2dc7b66de9a07320e40257b518922d16a3c2,sa-cost-frontend,1,512Mi,0,1,true,INGRESS_TRAFFIC_ALL,사용자 입력 웹 화면
+cost-estimator-api,asia-northeast3,asia-northeast3-docker.pkg.dev/i-crossbar-476902-j9/cost-estimator/api@sha256:4bfd96cb6fa5bcd3dda7fc7fe26aacb652bc572cf196c699cf51a79022f590bd,sa-cost-api,1,1Gi,0,2,true,INGRESS_TRAFFIC_ALL,견적 요청/결과 조회 API
+cost-estimator-worker,asia-northeast3,us-docker.pkg.dev/cloudrun/container/hello,sa-cost-worker,1,1Gi,0,1,false,INGRESS_TRAFFIC_INTERNAL_ONLY,가격 수집/비용계산 Worker

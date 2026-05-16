@@ -1,0 +1,12 @@
+key,value,description
+project_id,i-crossbar-476902-j9,대상 GCP 프로젝트 ID
+environment,dev,환경명
+region,asia-northeast3,"Cloud Run, Scheduler, Artifact Registry 리전"
+location,ASIA,"BigQuery, Cloud Storage 위치"
+dataset_id,cost_estimator,BigQuery 데이터셋
+currency,KRW,견적 표시 통화
+exchange_rate,1400,USD to KRW 환율 기본값
+default_hours_per_month,730,월 운영시간 기본값
+enable_vertex_ai,false,초기 MVP는 Rule 기반. LLM 사용 시 true
+app_name,cost-estimator,Application name used for labels and resource names
+owner,son,Resource owner label

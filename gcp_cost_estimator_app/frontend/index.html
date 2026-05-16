@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GCP Cost Estimator</title>
+  <link rel="stylesheet" href="styles.css?v=20260525-0730" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>GCP Cost Estimator</h1>
+        <p>리소스 수량을 입력하면 월/연 예상 비용을 계산합니다.</p>
+      </div>
+      <button id="sampleBtn" type="button">샘플 입력</button>
+    </header>
+
+    <section class="grid">
+      <form id="estimateForm" class="panel">
+        <h2>리소스 입력</h2>
+        <label>Region
+          <input id="region" value="asia-northeast3" />
+        </label>
+        <div class="cols">
+          <label>약정
+            <select id="commitmentTerm">
+              <option value="none">무약정</option>
+              <option value="1y">1년 약정</option>
+              <option value="3y">3년 약정</option>
+            </select>
+          </label>
+          <label>운영시간
+            <select id="operatingSchedule">
+              <option value="always">24시간 운영</option>
+              <option value="weekdays_business_hours">평일 업무시간</option>
+              <option value="custom_hours">직접 입력</option>
+            </select>
+          </label>
+        </div>
+        <div class="cols">
+          <label>업무시간/일
+            <input id="businessHoursPerDay" type="number" min="0" max="24" value="8" />
+          </label>
+          <label>운영일/주
+            <input id="weekdaysPerWeek" type="number" min="0" max="7" value="5" />
+          </label>
+        </div>
+        <label>직접 입력 시간/월
+          <input id="hoursPerMonth" type="number" min="0" value="730" />
+        </label>
+        <div class="cols">
+          <label>VM 타입
+            <input id="machineType" value="e2-standard-4" />
+          </label>
+          <label>서버 OS
+            <select id="osType">
+              <option value="linux">Linux 기본 포함</option>
+              <option value="rhel">RHEL 유료</option>
+              <option value="suse">SUSE 유료</option>
+              <option value="windows">Windows Server</option>
+            </select>
+          </label>
+        </div>
+        <div class="cols">
+          <label>VM 수량
+            <input id="vmQty" type="number" min="0" value="10" />
+          </label>
+          <label>MS SQL vCPU
+            <input id="mssqlVcpu" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>MS SQL Edition
+            <select id="mssqlEdition">
+              <option value="standard">Standard</option>
+              <option value="web">Web</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+          </label>
+          <label>MS SQL 서버 수
+            <input id="mssqlQty" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>디스크 GB/대
+            <input id="diskGb" type="number" min="0" value="100" />
+          </label>
+          <label>LB 처리 GB/월
+            <input id="lbGb" type="number" min="0" value="2000" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>Cloud Storage GB
+            <input id="storageGb" type="number" min="0" value="500" />
+          </label>
+          <label>BigQuery 조회 TB
+            <input id="queryTb" type="number" min="0" step="0.1" value="5" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>BigQuery 저장 GB
+            <input id="bqStorageGb" type="number" min="0" value="100" />
+          </label>
+          <label>추가 Windows VM 수량
+            <input id="windowsQty" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>Cloud SQL vCPU
+            <input id="sqlVcpu" type="number" min="0" value="2" />
+          </label>
+          <label>Cloud SQL RAM GB
+            <input id="sqlRam" type="number" min="0" value="8" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>Cloud SQL Storage GB
+            <input id="sqlStorage" type="number" min="0" value="100" />
+          </label>
+          <label>GKE 노드 수
+            <input id="gkeNodes" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <div class="cols">
+          <label>Cloud Run 최소 인스턴스
+            <input id="runMinInstances" type="number" min="0" value="0" />
+          </label>
+          <label>NAT 처리 GB/월
+            <input id="natGb" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <label>인터넷 egress GB/월
+          <input id="egressGb" type="number" min="0" value="0" />
+        </label>
+        <button id="estimateBtn" type="submit">견적 계산</button>
+        <div class="upload">
+          <label>Excel 입력
+            <input id="excelFile" type="file" accept=".xlsx" />
+          </label>
+          <button id="uploadExcelBtn" type="button">Excel 견적 계산</button>
+          <a id="templateLink" class="link" href="https://cost-estimator-api-uoz5myljta-du.a.run.app/estimate/template/xlsx">템플릿 다운로드</a>
+        </div>
+      </form>
+
+      <section class="panel result">
+        <h2>결과</h2>
+        <div id="status" class="status">대기 중</div>
+        <div id="progressBox" class="progress-box">
+          <div id="progressStep">계산 전</div>
+          <div id="progressDetail">조건을 입력한 뒤 견적 계산을 누르세요.</div>
+        </div>
+        <div id="conditionSummary" class="condition-summary">조건 없음</div>
+        <div class="total">
+          <span>월 예상 비용</span>
+          <strong id="monthly">-</strong>
+        </div>
+        <div class="total muted">
+          <span>연 예상 비용</span>
+          <strong id="yearly">-</strong>
+        </div>
+        <div class="actions">
+          <a id="xlsxLink" class="link disabled" href="#">Excel</a>
+          <a id="pdfLink" class="link disabled" href="#">PDF</a>
+        </div>
+        <table>
+          <thead><tr><th>리소스</th><th>설명</th><th>월 비용</th></tr></thead>
+          <tbody id="items"><tr><td colspan="3">결과 없음</td></tr></tbody>
+        </table>
+        <section class="chart-section">
+          <div class="chart-head">
+            <h2>약정/운영시간 비교</h2>
+            <span id="chartStatus">계산 후 표시됩니다.</span>
+          </div>
+          <div id="costChart" class="bar-chart">
+            <div class="empty-chart">그래프 없음</div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="app.js?v=20260525-0815"></script>
+</body>
+</html>

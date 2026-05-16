@@ -1,0 +1,9 @@
+principal_type,principal,role,description
+serviceAccount,sa-cost-api,roles/bigquery.dataEditor,API가 BigQuery 요청/결과 저장
+serviceAccount,sa-cost-api,roles/storage.objectAdmin,API가 업로드/보고서 파일 접근
+serviceAccount,sa-cost-api,roles/secretmanager.secretAccessor,API Secret 조회
+serviceAccount,sa-cost-worker,roles/bigquery.dataEditor,Worker가 가격/결과 데이터 저장
+serviceAccount,sa-cost-worker,roles/storage.objectAdmin,Worker가 보고서/plan 파일 저장
+serviceAccount,sa-cost-worker,roles/secretmanager.secretAccessor,Worker Secret 조회
+serviceAccount,sa-cost-scheduler,roles/run.invoker,Scheduler가 Cloud Run API 호출
+serviceAccount,sa-cost-api,roles/bigquery.jobUser,API가 BigQuery 조회 쿼리 실행

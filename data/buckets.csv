@@ -1,0 +1,5 @@
+name_suffix,location,storage_class,versioning,uniform_bucket_level_access,force_destroy,purpose
+uploads,ASIA,STANDARD,true,true,false,사용자 업로드 Excel/CSV/Terraform 파일 저장
+reports,ASIA,STANDARD,true,true,false,생성된 Excel/PDF 견적서 저장
+plans,ASIA,STANDARD,true,true,false,terraform plan json 저장
+tfstate,ASIA,STANDARD,true,true,false,terraform state 저장용 bootstrap 후보

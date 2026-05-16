@@ -1,0 +1,5 @@
+name,location,storage_class,versioning,lifecycle_days,force_destroy,description
+pjt-d-host01-cost-uploads,ASIA,STANDARD,true,365,false,Excel/Terraform 입력 파일 업로드
+pjt-d-host01-cost-reports,ASIA,STANDARD,true,365,false,Excel/PDF 견적서 저장
+pjt-d-host01-cost-tfplans,ASIA,STANDARD,true,180,false,Terraform plan JSON 저장
+pjt-d-host01-cost-temp,ASIA,STANDARD,false,30,true,임시 파일 저장
