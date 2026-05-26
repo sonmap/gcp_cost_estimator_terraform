@@ -58,3 +58,6 @@ asia-northeast3-docker.pkg.dev/PROJECT_ID/cost-estimator/api:latest
 - Excel은 관리 편의용 원장입니다.
 - 운영환경에서는 `backend "gcs"`를 활성화하여 tfstate를 GCS에 저장하세요.
 - Cloud Billing Pricing API 호출 로직은 애플리케이션 코드 영역입니다. Terraform은 그 API를 사용할 기반 자원을 생성합니다.
+
+  <img width="1628" height="1513" alt="image" src="https://github.com/user-attachments/assets/5799092d-ea2e-40f5-8d0a-420a45dcbee7" />
+
